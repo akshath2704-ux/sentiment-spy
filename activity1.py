@@ -2,7 +2,7 @@ import colorama
 from colorama import Fore,Style
 from textblob import TextBlob
 colorama.init()
-print(f"{Fore.CYAN}Welcome to Sentiment Spy!{Style.RESET_ALL_}")
+print(f"{Fore.CYAN}Welcome to Sentiment Spy!{Style.RESET_ALL}")
 user_name=input(f"{Fore.MAGENTA}please enter your name:{Style.RESET_ALL}").strip()
 if not user_name:
     user_name="Mystery Agent"
@@ -40,3 +40,20 @@ while True:
                     emoji="😭"
                 print(f"{idx}.{color}{emoji}{text}"f"Polarity:{polarity:.2f},{sentiment_type}{Style.RESET_ALL}")
         continue
+    polarity=TextBlob(user_input).sentiment.polarity
+    if polarity>0.25:
+        sentiment_type="Positive"
+        color=Fore.GREEN
+        emoji="😄"
+    elif polarity<-0.25:
+        sentiment_type="Negative"
+        color=Fore.RED
+        emoji="😔"
+    else:
+        sentiment_type="Neutral"
+        color="Fore.YELLOW"
+        emoji="😭"
+    conversation_history.append((user_input,polarity,sentiment_type))
+    print(f"{color}{emoji}{sentiment_type}sentiment detected!"
+          f"polarity:{polarity:.2f}")
+    
